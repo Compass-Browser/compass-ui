@@ -12,8 +12,8 @@ component kit per platform built on them.
 | `ios/` | SwiftUI components | Compass for iOS |
 
 The Android kit has its first components (`SwitchRow`, `PageHeader`, the
-cards), and the iOS kit its cards; the web kit is empty for now. Each kit's
-README lists what moves in next.
+cards), the iOS kit its cards, and the web kit the bubble pages' base and
+pill buttons. Each kit's README lists what moves in next.
 
 ## Tokens
 
