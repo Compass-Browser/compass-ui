@@ -1,0 +1,42 @@
+/* Copyright 2026 The Compass Authors
+ * Use of this source code is governed by a BSD-style license that can be
+ * found in the LICENSE file. */
+
+/* #css_wrapper_metadata_start
+ * #type=style-lit
+ * #scheme=relative
+ * #css_wrapper_metadata_end */
+
+/* compassbrowser.org's rounded buttons, on site.css's palette: a Lit
+ * element imports getCss() from /compass_ui/site_pill.css.js and puts it
+ * before its own styles. On a <button> or an <a>. */
+.pill {
+  align-self: flex-start;
+  background: var(--chip);
+  border: 0;
+  border-radius: var(--radius-full, 999px);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 18px;
+  text-decoration: none;
+  transition: transform 150ms, box-shadow 150ms;
+}
+
+/* The main action, in the accent. */
+.pill.primary {
+  background: var(--accent);
+  box-shadow: 0 8px 24px -10px var(--accent);
+  color: var(--accent-text);
+}
+
+.pill:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.pill:disabled {
+  cursor: default;
+  opacity: 0.5;
+}

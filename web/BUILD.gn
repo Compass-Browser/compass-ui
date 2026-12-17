@@ -4,7 +4,8 @@
 
 # The web kit, built in a Chromium checkout as a WebUI library, served under
 # /compass_ui/ by the pages that add its grdp (Compass's resources/sidebar):
-# bubble.css as it is, pill.css as a Lit style module (/compass_ui/pill.css.js).
+# bubble.css and site.css as they are; pill.css, site_pill.css and
+# switch.css as Lit style modules (/compass_ui/pill.css.js, ...); adopt.ts.
 
 import("//ui/webui/resources/tools/build_webui.gni")
 
@@ -13,8 +14,16 @@ build_webui("build") {
   grd_resource_path_prefix = "compass_ui"
   generate_grdp = true
 
-  static_files = [ "bubble.css" ]
-  css_files = [ "pill.css" ]
+  static_files = [
+    "bubble.css",
+    "site.css",
+  ]
+  ts_files = [ "adopt.ts" ]
+  css_files = [
+    "pill.css",
+    "site_pill.css",
+    "switch.css",
+  ]
 
   ts_composite = true
   ts_deps = [ "//third_party/lit/v3_0:build_ts" ]
