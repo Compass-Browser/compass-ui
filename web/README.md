@@ -24,6 +24,11 @@ extra_grdp_files =
 | `site.css` | `/compass_ui/site.css` | A page in compassbrowser.org's look: the Geist and Instrument Serif faces (served by the page under `/fonts/`), the website's palette, light and dark (`--bg`, `--surface`, `--chip`, `--text`, `--muted`, `--accent`, `--accent-text`, `--sans`, `--serif`…), and the page's base |
 | `site_pill.css` | `/compass_ui/site_pill.css.js` | The website's rounded buttons, on `site.css`'s palette: `.pill`, `.pill.primary` |
 | `adopt.ts` | `/compass_ui/adopt.js` | `adoptInDocument(getCss())`: a style module for a page whose controls are in the document rather than a shadow root; each sheet once |
+| `window_colors.css` | `/compass_ui/window_colors.css` | A window's colors, as the system's settings windows have them, light and dark, tinted with the page's `--space`: `--fg`, `--fg-dim`, `--fg-faint`, `--line`, `--line-strong`, `--tint`, `--press`, `--accent` (and `-soft`, `-ring`, `-text`), `--danger`, `--window-background` (with `--translucency`), `--group`, `--selected`, `--hover`, `--field`, `--raised` and their shadows. Link it after `/compass_tokens.css`; a page with a base of its own can link it alone |
+| `window.css` | `/compass_ui/window.css` | A window's page base on those colors: its text, background, `[hidden]` and focus rings |
+| `list.css` | `/compass_ui/list.css` | Grouped lists: `.row-group` (`.group-title`, `.group`, `.group-note`, `.group-header`, `.group-footer`), `.row` (a `.tile`, `.row-icon` or app icon, `.row-text` with `.row-label` and `.row-detail`, then a control or `.row-trail`; `.control-row`, `.confirm-row`, `.flash`), tiles in eleven colors (`data-color`, `.letter`, `.large`) or an illustration (`data-pic`), a page's header (`.page-header`, `.page-title`, `.page-blurb`, `.subpage-title`), the way back (`.back`), a list of pages (`.page-item`), `.actions`, `.status` dots, `.secret` text. Icons in them follow `--icon-size` and `--icon-stroke` |
+| `controls.css` | `/compass_ui/controls.css` | A window's controls, sized for its rows: `select.popup` (its chevrons the page's `--chevrons` image), `button.pill` (`.accent`, `.small`, `.danger`, `.move`), `input.field` (`.filter`), `textarea.field`, `input.check`, `.inline-switch` |
+| `layout.ts` | `/compass_ui/layout.js` | `renderLayout(layout, rows)`: a page's groups (caption, rows, note) from an element's row templates, leaving out the rows it doesn't have; `embeddedViews()`; `applyPics(root, layout, base)`, the rows' illustrations (`<base><name>.svg`, `_dark.svg`) |
 
 ```ts
 import {getCss as getPillCss} from '/compass_ui/pill.css.js';
@@ -35,14 +40,19 @@ static override get styles() {
 
 They read `--radius-*` from the tokens (`generated/css/compass_tokens.css`).
 
+A window's page links `window_colors.css`, `window.css`, `list.css` and
+`controls.css`, in that order, then its own sheet; Compass's settings
+window and chrome://compass-import do, and Compass's look for upstream's
+chrome://downloads and chrome://extensions links `window_colors.css`.
+
 ## Staying in Compass
 
-- The settings window's rows, groups and layout (`settings_window/layout.ts`,
-  `window.css`): one page uses them; they move here when a second does.
-- The settings window's pill (`button.pill`, with small, danger, move and
-  pressed variants, sized for its rows): its own system on the window's
-  `--raised` and `--control-shadow`, not a copy of `pill.css`.
+A component moves here if it could be used anywhere else, even if Compass
+uses it once. What stays is bound to Compass's own state or data:
+
+- The settings window's frame: its toolbar of sections and search, the
+  page list's column, the panes' own parts (spaces, About), and the
+  re-skinning of Compass's settings sections inside it.
 - `compass-icon` and the icon tiles: they draw Compass's generated Solar
   icon set (`ui/solar_icons`), which would have to move with them.
-- The emoji and glyph pickers: built on Compass's emoji data and space
-  glyphs.
+- The emoji and glyph pickers, for now: next to move, with their data.

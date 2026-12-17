@@ -1,0 +1,452 @@
+/* Copyright 2026 The Compass Authors
+ * Use of this source code is governed by a BSD-style license that can be
+ * found in the LICENSE file. */
+
+/* Grouped lists, on window.css's colors: groups (.row-group > .group-title,
+ * .group, .group-note) of rows (.row: a tile or icon, .row-text with
+ * .row-label and .row-detail, then a control or .row-trail), a page's
+ * header (.page-header, .page-title, .page-blurb, .subpage-title), the
+ * way back (.back), a list of pages (.page-item), and tiles (.tile,
+ * data-color). Icons in them are sized by --icon-size and --icon-stroke.
+ * layout.ts renders groups of rows from a page's layout. */
+
+.page-item {
+  --icon-size: 17px;
+  align-items: center;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  display: flex;
+  font: inherit;
+  gap: 9px;
+  height: 30px;
+  padding: 0 10px;
+  text-align: start;
+}
+
+.page-item > :not(span) {
+  color: var(--fg-dim);
+  flex: none;
+}
+
+.page-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-item:hover {
+  background: var(--hover);
+}
+
+.page-item[aria-current='page'] {
+  background: var(--selected);
+  box-shadow: var(--selected-shadow);
+}
+
+.page-item[aria-current='page'] > :not(span) {
+  color: var(--accent-text);
+}
+
+.page-item:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: -2px;
+}
+
+/* A page's name and what it's for. */
+.page-header {
+  margin: 4px 0 18px 14px;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 26px;
+  margin: 0;
+}
+
+.page-blurb {
+  color: var(--fg-dim);
+  font-size: 13px;
+  line-height: 17px;
+  margin: 2px 0 0;
+}
+
+/* A note under a group (layout.ts, renderLayout()). */
+.group-note {
+  color: var(--fg-dim);
+  font-size: 12px;
+  line-height: 16px;
+  margin: 7px 14px 0;
+}
+
+.row-group {
+  margin-bottom: 24px;
+}
+
+.row-group:last-child {
+  margin-bottom: 0;
+}
+
+.group-title {
+  color: var(--fg-dim);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 15px;
+  margin: 0 0 7px 14px;
+}
+
+.group {
+  background: var(--group);
+  border-radius: var(--radius-md);
+  box-shadow: var(--group-shadow);
+  overflow: hidden;
+}
+
+.row {
+  align-items: center;
+  background: none;
+  border: none;
+  box-sizing: border-box;
+  color: inherit;
+  display: flex;
+  font: inherit;
+  gap: 12px;
+  min-height: 48px;
+  padding: 9px 14px;
+  position: relative;
+  text-align: start;
+  transition: background-color 100ms;
+  width: 100%;
+}
+
+/* A hairline between rows, inset from the start as the system's lists. */
+.row + .row::before {
+  border-top: 1px solid var(--line);
+  content: '';
+  inset-inline: 14px 0;
+  position: absolute;
+  top: 0;
+}
+
+.row:hover {
+  background: var(--tint);
+}
+
+.row:active {
+  background: var(--press);
+}
+
+.row:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent-ring);
+}
+
+.row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.row-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.row-detail {
+  color: var(--fg-dim);
+  font-size: 12.5px;
+  line-height: 16px;
+}
+
+.row-icon {
+  color: var(--accent-text);
+}
+
+.row-trail {
+  --icon-size: 14px;
+  --icon-stroke: 1.8;
+  color: var(--fg-faint);
+  transition: transform 120ms, color 120ms;
+}
+
+.row:hover .row-trail {
+  color: var(--fg-dim);
+  transform: translateX(2px);
+}
+
+/* A row or section search took you to. */
+.row.flash {
+  animation: flash 1.4s ease-out;
+}
+
+@keyframes flash {
+  0%,
+  30% {
+    background-color: var(--accent-soft);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* Rows with a control: the row isn't a button, the control is. */
+.control-row:hover,
+.control-row:active {
+  background: none;
+}
+
+label.control-row {
+  cursor: default;
+}
+
+.row-detail.path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A pane's view: the way back to the one it came from. */
+.back {
+  align-items: center;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--accent-text);
+  display: inline-flex;
+  font: inherit;
+  font-size: 13px;
+  gap: 2px;
+  /* Its chevron lines up with the rows' tiles, 14px in from the groups. */
+  margin: -6px 0 12px 6px;
+  padding: 3px 8px 3px 2px;
+}
+
+.back > * {
+  --icon-size: 16px;
+  --icon-stroke: 2;
+}
+
+.back:hover {
+  background: var(--tint);
+}
+
+/* A row's tile: a glyph, white on a colored square, as the system's settings
+ * rows. It's always a row's first item, so the tiles of a group line up;
+ * the row's control goes at its end. The colors are per topic, not per row
+ * (data-color). */
+.tile {
+  --icon-size: 17px;
+  --icon-stroke: 1.9;
+  align-items: center;
+  background: var(--tile, #6b6f76);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.08),
+      0 1px 1.5px rgba(0, 0, 0, 0.12);
+  color: #fff;
+  display: inline-flex;
+  flex: none;
+  height: 28px;
+  justify-content: center;
+  width: 28px;
+}
+
+.tile[data-color='blue'] {
+  --tile: #1c7ed6;
+}
+
+.tile[data-color='indigo'] {
+  --tile: #4263eb;
+}
+
+.tile[data-color='purple'] {
+  --tile: #7048e8;
+}
+
+.tile[data-color='pink'] {
+  --tile: #d6336c;
+}
+
+.tile[data-color='red'] {
+  --tile: #e03131;
+}
+
+.tile[data-color='orange'] {
+  --tile: #e8590c;
+}
+
+.tile[data-color='yellow'] {
+  --tile: #e67700;
+}
+
+.tile[data-color='green'] {
+  --tile: #2f9e44;
+}
+
+.tile[data-color='teal'] {
+  --tile: #0c8599;
+}
+
+.tile[data-color='gray'] {
+  --tile: #6b6f76;
+}
+
+.tile[data-color='slate'] {
+  --tile: #495057;
+}
+
+/* A letter for something with no icon of its own (a browser, a site). */
+.tile.letter {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Another app's own icon in a tile's place: its artwork has margins, so
+ * it's drawn larger to line up with the tiles. */
+img.app-icon {
+  flex: none;
+  height: 34px;
+  margin: -3px;
+  width: 34px;
+}
+
+.tile.large {
+  --icon-size: 26px;
+  --icon-stroke: 1.7;
+  border-radius: var(--radius-md);
+  height: 44px;
+  width: 44px;
+}
+
+/* With a tile, the hairline between rows starts at the text. */
+.row:has(> .tile, > img.app-icon) + .row::before {
+  inset-inline-start: 54px;
+}
+
+/* A row with an illustration of what it changes (layout.ts, applyPics()):
+ * the picture in the tile's place, light or dark with the window. */
+.row[data-pic] > .tile {
+  background: var(--pic) center / cover no-repeat;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  height: 40px;
+  width: 60px;
+}
+
+.row[data-pic] > .tile > * {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .row[data-pic] > .tile {
+    background-image: var(--pic-dark);
+    box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  }
+}
+
+.row:has(> .tile) + .row[data-pic]::before,
+.row[data-pic] + .row::before {
+  inset-inline-start: 86px;
+}
+
+/* A section's page, or a pane's view: its name, under the way back. */
+.subpage-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  /* In line with the way back and the rows' tiles. */
+  margin: 0 0 16px 14px;
+}
+
+/* Buttons under a group. */
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.group .empty {
+  color: var(--fg-dim);
+  margin: 0;
+  padding: 18px;
+  text-align: center;
+}
+
+/* A group's caption with a control beside it (a filter field). */
+.group-header {
+  align-items: flex-end;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.group-header .group-title {
+  margin-bottom: 0;
+}
+
+/* A note under a group, in a group-header's place at its end. */
+.group-footer {
+  color: var(--fg-dim);
+  font-size: 12px;
+  line-height: 16px;
+  margin: 6px 14px 0;
+}
+
+/* What went wrong with a row's item (a filter list that didn't download). */
+.row-detail.error {
+  color: var(--danger);
+}
+
+.secret {
+  color: var(--fg-dim);
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 12px;
+  margin-inline-end: 6px;
+  user-select: text;
+}
+
+.secret[revealed] {
+  color: var(--fg);
+}
+
+.confirm-row {
+  background: color-mix(in srgb, var(--danger) 6%, transparent);
+}
+
+.actions .error {
+  align-self: center;
+  color: var(--danger);
+  flex: 1;
+  font-size: 12px;
+}
+
+/* A long list in a group of its own height. */
+.scrolling-group {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+/* A status dot: amber, or green when there's nothing to do ([ok]). */
+.status {
+  background: #e8a33a;
+  border-radius: 50%;
+  flex: none;
+  height: 8px;
+  width: 8px;
+}
+
+.status[ok] {
+  background: #34a853;
+}
+
+/* A row's count, before its chevron. */
+.row-count {
+  color: var(--fg-dim);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}

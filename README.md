@@ -15,11 +15,12 @@ component kit per platform built on them.
 |---|---|
 | Android | `SwitchRow`, `PageHeader`, `CardGroup`, `CardSection`, `CardRow`, `ListIcon`, `ModalSheet` |
 | iOS | `CardGroup`, `CardSection`, `CardRow`, `RowPressStyle`, `ChangeLine` |
-| Web | `bubble.css`, `pill.css`, `switch.css`, `site.css`, `site_pill.css`, `adopt.ts` |
+| Web | `bubble.css`, `pill.css`, `switch.css`, `site.css`, `site_pill.css`, `window_colors.css`, `window.css`, `list.css`, `controls.css`, `layout.ts`, `adopt.ts` |
 
 Each kit's README lists its components, and what stays in Compass and why.
-A component moves here once two places in Compass use it, or once it's the
-same on two platforms.
+A component belongs here if it could be used anywhere else, even when
+Compass uses it in one place; only what's bound to Compass's own state or
+data stays there.
 
 ## Tokens
 

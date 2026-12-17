@@ -1,0 +1,36 @@
+/* Copyright 2026 The Compass Authors
+ * Use of this source code is governed by a BSD-style license that can be
+ * found in the LICENSE file. */
+
+/* A Compass window's page, as the system's own settings windows look: its
+ * base, on window_colors.css (link that first, after /compass_tokens.css,
+ * whose corner radii the kit uses). list.css and controls.css draw on
+ * both. */
+
+:root {
+  color: var(--fg);
+  color-scheme: light dark;
+  cursor: default;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: color-mix(in srgb, currentColor 30%, transparent)
+      transparent;
+  scrollbar-width: thin;
+  user-select: none;
+}
+
+body {
+  background: var(--window-background);
+  margin: 0;
+  min-height: 100vh;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  box-shadow: 0 0 0 3px var(--accent-ring);
+  outline: none;
+}

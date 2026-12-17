@@ -1,0 +1,86 @@
+/* Copyright 2026 The Compass Authors
+ * Use of this source code is governed by a BSD-style license that can be
+ * found in the LICENSE file. */
+
+/* A Compass window's colors, light and dark, as the system's own settings
+ * windows have them, tinted with the space's color (--space): the text and
+ * lines (--fg, --fg-dim, --fg-faint, --line, --line-strong), presses
+ * (--tint, --press), the accent (--accent, -soft, -ring, -text), --danger,
+ * the window's background (--window-background, through --translucency),
+ * and what's on it (--group, --selected, --hover, --field, --raised and
+ * their shadows). window.css, list.css and controls.css draw on them; a
+ * page that keeps its own base (Compass's look for upstream's pages) can
+ * link this alone. */
+
+:root {
+  /* The window's own colors, light and dark from the system (not a
+   * browser theme's on-surface color, which could disagree with the
+   * backgrounds below). */
+  --fg: #1d1d1f;
+  --fg-dim: color-mix(in srgb, var(--fg) 60%, transparent);
+  --fg-faint: color-mix(in srgb, var(--fg) 36%, transparent);
+  --line: color-mix(in srgb, var(--fg) 8%, transparent);
+  --line-strong: color-mix(in srgb, var(--fg) 15%, transparent);
+  --tint: color-mix(in srgb, var(--fg) 5%, transparent);
+  --press: color-mix(in srgb, var(--fg) 9%, transparent);
+  /* The space's color (the page sets --space; unset for a grey space).
+   * The accent is that color, or a saturated blue that takes white text in
+   * light and dark mode. */
+  --accent: var(--space, #0a6cdf);
+  /* Switches (switch.css). */
+  --switch-off: var(--line-strong);
+  --switch-on: var(--accent);
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+  --accent-ring: color-mix(in srgb, var(--accent) 45%, transparent);
+  --accent-text: color-mix(in srgb, var(--accent) 80%, var(--fg));
+  --danger: #d93025;
+  /* As the sidebar: the window is tinted with the space's color, and what's
+   * on it is translucent white over the tint. */
+  --base: #f4f4f6;
+  /* The window's background: the base color at 1 - the space's
+   * translucency (the page sets --translucency, when its window has the
+   * system's backdrop behind the page), and the space's color over it as
+   * strong whatever the translucency, as the browser window's tint. */
+  --translucency: 0;
+  --tint-start: 20%;
+  --tint-end: 9%;
+  --window-base: color-mix(in srgb, var(--base)
+      calc((1 - var(--translucency)) * 100%), transparent);
+  --window-background: linear-gradient(165deg,
+      color-mix(in srgb, var(--space, #8e8e93) var(--tint-start), transparent),
+      color-mix(in srgb, var(--space, #8e8e93) var(--tint-end), transparent))
+      fixed, var(--window-base);
+  --group: rgba(255, 255, 255, 0.72);
+  --group-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05),
+      0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 14px rgba(0, 0, 0, 0.03);
+  --selected: rgba(255, 255, 255, 0.86);
+  --selected-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.04),
+      0 1px 3px rgba(0, 0, 0, 0.1);
+  --hover: rgba(255, 255, 255, 0.45);
+  --field: rgba(255, 255, 255, 0.9);
+  --raised: #fff;
+  --control-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12),
+      0 1px 2px rgba(0, 0, 0, 0.07);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #f2f2f4;
+    --danger: #ff8a80;
+    --base: #19191c;
+    --tint-start: 16%;
+    --tint-end: 6%;
+    --group: rgba(255, 255, 255, 0.06);
+    --group-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+    --selected: rgba(255, 255, 255, 0.13);
+    --selected-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08),
+        0 1px 3px rgba(0, 0, 0, 0.3);
+    --hover: rgba(255, 255, 255, 0.06);
+    --field: rgba(0, 0, 0, 0.22);
+    --raised: rgba(255, 255, 255, 0.12);
+    --control-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1),
+        0 1px 2px rgba(0, 0, 0, 0.25);
+    /* A dark space color (a deep purple) stays readable as text. */
+    --accent-text: color-mix(in srgb, var(--accent) 60%, var(--fg));
+  }
+}

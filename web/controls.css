@@ -1,0 +1,137 @@
+/* Copyright 2026 The Compass Authors
+ * Use of this source code is governed by a BSD-style license that can be
+ * found in the LICENSE file. */
+
+/* A window's controls, on window.css's colors, sized for list.css's rows:
+ * popup menus (select.popup, its chevrons the page's --chevrons image),
+ * pill buttons (button.pill: .accent for the main action, .small, .danger,
+ * .move for an icon alone), text fields (input.field, .filter;
+ * textarea.field), checkboxes (input.check) and a small switch's label
+ * (.inline-switch). A bubble page's pills are pill.css. */
+
+/* A popup menu button, with the system's up and down chevrons. */
+select.popup {
+  appearance: none;
+  background: var(--raised) var(--chevrons) no-repeat right 7px center;
+  border: none;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--control-shadow);
+  color: var(--fg);
+  flex: none;
+  font: inherit;
+  font-size: 13px;
+  max-width: 260px;
+  min-height: 26px;
+  padding: 3px 26px 3px 10px;
+}
+
+select.popup:hover {
+  filter: brightness(0.98);
+}
+
+select.popup:disabled {
+  opacity: 0.45;
+}
+
+/* Pill buttons: neutral, or in the accent for the main action. */
+button.pill {
+  background: var(--raised);
+  border: none;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--control-shadow);
+  color: var(--fg);
+  flex: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 26px;
+  padding: 3px 13px;
+}
+
+button.pill.accent {
+  background: var(--accent);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--accent) 40%, transparent),
+      inset 0 0.5px 0 rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+button.pill:hover {
+  filter: brightness(1.04);
+}
+
+button.pill:active {
+  filter: brightness(0.92);
+}
+
+input.field {
+  background: var(--field);
+  border: none;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 0.5px var(--line-strong), inset 0 1px 1px
+      rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+  min-height: 28px;
+  padding: 4px 9px;
+  width: 260px;
+}
+
+input.field::placeholder {
+  color: var(--fg-faint);
+}
+
+:is(select.popup, button.pill, input.field):focus-visible {
+  box-shadow: 0 0 0 3px var(--accent-ring);
+  outline: none;
+}
+
+button.pill:disabled {
+  filter: none;
+  opacity: 0.45;
+}
+
+input.check {
+  accent-color: var(--accent);
+  flex: none;
+  height: 14px;
+  margin: 0;
+  width: 14px;
+}
+
+input.field.filter {
+  min-height: 22px;
+  padding: 2px 8px;
+  width: 180px;
+}
+
+button.pill.small {
+  font-size: 12px;
+  min-height: 20px;
+  padding: 1px 9px;
+}
+
+button.pill.danger {
+  color: var(--danger);
+}
+
+.inline-switch {
+  align-items: center;
+  color: var(--fg-dim);
+  display: inline-flex;
+  font-size: 12px;
+  gap: 6px;
+  margin-inline-end: 8px;
+}
+
+textarea.field {
+  font: inherit;
+  font-size: 13px;
+  resize: vertical;
+}
+
+button.pill.move {
+  min-width: 28px;
+  padding-inline: 0;
+}
