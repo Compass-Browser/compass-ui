@@ -11,7 +11,9 @@ component kit per platform built on them.
 | `android/` | Jetpack Compose components | Compass for Android |
 | `ios/` | SwiftUI components | Compass for iOS |
 
-The kits are empty for now: each one's README lists what moves in first.
+The Android kit has its first components (`SwitchRow`, `PageHeader`); the
+web and iOS kits are empty for now. Each kit's README lists what moves in
+next.
 
 ## Tokens
 
