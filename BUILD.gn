@@ -1,0 +1,15 @@
+# Copyright 2026 The Compass Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# For GN builds (Compass's, inside Chromium's): the tokens for C++, as
+# #include "compass_ui/tokens.h", and the CSS for WebUI bundles.
+
+config("tokens_config") {
+  include_dirs = [ "generated/cpp" ]
+}
+
+source_set("tokens") {
+  public = [ "generated/cpp/compass_ui/tokens.h" ]
+  public_configs = [ ":tokens_config" ]
+}

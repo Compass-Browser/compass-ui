@@ -1,0 +1,20 @@
+/* Copyright 2026 The Compass Authors
+ * Use of this source code is governed by a BSD-style license that can be
+ * found in the LICENSE file.
+ *
+ * Generated from tokens/tokens.json by tools/generate.py: do not edit. */
+
+:root {
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+  --space-color-blue: rgb(59, 130, 246);
+  --space-color-purple: rgb(139, 92, 246);
+  --space-color-pink: rgb(236, 72, 153);
+  --space-color-red: rgb(239, 68, 68);
+  --space-color-orange: rgb(249, 115, 22);
+  --space-color-yellow: rgb(234, 179, 8);
+  --space-color-green: rgb(34, 197, 94);
+}

@@ -1,0 +1,33 @@
+# generated/ must be what tokens/tokens.json gives, and every platform's
+# output must compile.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tokens:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Generator tests and generated/ up to date
+        run: |
+          python3 -m unittest discover -s tools/tests
+          python3 tools/generate.py --check
+      - name: C++
+        run: |
+          printf '#include "compass_ui/tokens.h"\nint main() { return compass_ui::radius::kXs - 4; }\n' > t.cc
+          clang++ -std=c++17 -Wall -Wextra -Werror -Igenerated/cpp t.cc -o t && ./t
+      - name: Swift
+        run: swift build
+      - name: TypeScript
+        run: npx --yes -p typescript@5 tsc --strict --noEmit --target es2020 --lib es2020 generated/ts/compass_tokens.ts
+      - name: Kotlin
+        run: |
+          brew install kotlin
+          kotlinc -Werror generated/kotlin/it/cipi1965/compass/ui/CompassTokens.kt -d build/kotlin
