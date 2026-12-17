@@ -5,14 +5,17 @@
 
 import PackageDescription
 
-// The tokens for Swift. The SwiftUI kit (ios/) joins as a second library.
+// The tokens for Swift, and the SwiftUI kit (ios/).
 let package = Package(
   name: "CompassUI",
   platforms: [.iOS(.v17), .macOS(.v13)],
   products: [
     .library(name: "CompassTokens", targets: ["CompassTokens"]),
+    .library(name: "CompassUI", targets: ["CompassUI"]),
   ],
   targets: [
     .target(name: "CompassTokens", path: "generated/swift/CompassTokens"),
+    // SwiftUI on iOS; an empty module where there's no UIKit.
+    .target(name: "CompassUI", path: "ios/Sources/CompassUI"),
   ]
 )
