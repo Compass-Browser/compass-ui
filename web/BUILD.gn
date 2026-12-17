@@ -7,7 +7,9 @@
 # bubble.css, site.css, window_colors.css, window.css, list.css and
 # controls.css as they are;
 # pill.css, site_pill.css and switch.css as Lit style modules
-# (/compass_ui/pill.css.js, ...); adopt.ts and layout.ts.
+# (/compass_ui/pill.css.js, ...); adopt.ts, layout.ts and the emoji
+# picker (emoji_picker.ts, with emoji_data.ts, which update_emoji_data.py
+# writes).
 
 import("//ui/webui/resources/tools/build_webui.gni")
 
@@ -26,15 +28,22 @@ build_webui("build") {
   ]
   ts_files = [
     "adopt.ts",
+    "emoji_data.ts",
+    "emoji_picker.html.ts",
+    "emoji_picker.ts",
     "layout.ts",
   ]
   css_files = [
+    "emoji_picker.css",
     "pill.css",
     "site_pill.css",
     "switch.css",
   ]
 
   ts_composite = true
-  ts_deps = [ "//third_party/lit/v3_0:build_ts" ]
+  ts_deps = [
+    "//third_party/lit/v3_0:build_ts",
+    "//ui/webui/resources/js:build_ts",
+  ]
   webui_context_type = "trusted"
 }

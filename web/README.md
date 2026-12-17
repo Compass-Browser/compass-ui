@@ -28,6 +28,7 @@ extra_grdp_files =
 | `window.css` | `/compass_ui/window.css` | A window's page base on those colors: its text, background, `[hidden]` and focus rings |
 | `list.css` | `/compass_ui/list.css` | Grouped lists: `.row-group` (`.group-title`, `.group`, `.group-note`, `.group-header`, `.group-footer`), `.row` (a `.tile`, `.row-icon` or app icon, `.row-text` with `.row-label` and `.row-detail`, then a control or `.row-trail`; `.control-row`, `.confirm-row`, `.flash`), tiles in eleven colors (`data-color`, `.letter`, `.large`) or an illustration (`data-pic`), a page's header (`.page-header`, `.page-title`, `.page-blurb`, `.subpage-title`), the way back (`.back`), a list of pages (`.page-item`), `.actions`, `.status` dots, `.secret` text. Icons in them follow `--icon-size` and `--icon-stroke` |
 | `controls.css` | `/compass_ui/controls.css` | A window's controls, sized for its rows: `select.popup` (its chevrons the page's `--chevrons` image), `button.pill` (`.accent`, `.small`, `.danger`, `.move`), `input.field` (`.filter`), `textarea.field`, `input.check`, `.inline-switch` |
+| `emoji_picker.ts` | `/compass_ui/emoji_picker.js` | `<compass-emoji-picker>`: a search field, the emoji groups as tabs, and a grid; `.selected` (the emoji shown as picked), `.labels` (its words in the page's language: `EmojiPickerLabels`, English by default); fires `emoji-pick` with `{emoji}`. Its emoji (`emoji_data.ts`, loaded when a picker first opens) are Unicode's, with CLDR's English names and keywords, which search matches: `emoji/README.md`. Its height is `--emoji-picker-height` |
 | `layout.ts` | `/compass_ui/layout.js` | `renderLayout(layout, rows)`: a page's groups (caption, rows, note) from an element's row templates, leaving out the rows it doesn't have; `embeddedViews()`; `applyPics(root, layout, base)`, the rows' illustrations (`<base><name>.svg`, `_dark.svg`) |
 
 ```ts
@@ -55,4 +56,4 @@ uses it once. What stays is bound to Compass's own state or data:
   re-skinning of Compass's settings sections inside it.
 - `compass-icon` and the icon tiles: they draw Compass's generated Solar
   icon set (`ui/solar_icons`), which would have to move with them.
-- The emoji and glyph pickers, for now: next to move, with their data.
+- The glyph picker: it draws Compass's space glyphs with `compass-icon`.

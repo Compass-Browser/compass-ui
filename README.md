@@ -15,7 +15,7 @@ component kit per platform built on them.
 |---|---|
 | Android | `SwitchRow`, `PageHeader`, `CardGroup`, `CardSection`, `CardRow`, `ListIcon`, `ModalSheet` |
 | iOS | `CardGroup`, `CardSection`, `CardRow`, `RowPressStyle`, `ChangeLine` |
-| Web | `bubble.css`, `pill.css`, `switch.css`, `site.css`, `site_pill.css`, `window_colors.css`, `window.css`, `list.css`, `controls.css`, `layout.ts`, `adopt.ts` |
+| Web | `bubble.css`, `pill.css`, `switch.css`, `site.css`, `site_pill.css`, `window_colors.css`, `window.css`, `list.css`, `controls.css`, `layout.ts`, `emoji_picker.ts`, `adopt.ts` |
 
 Each kit's README lists its components, and what stays in Compass and why.
 A component belongs here if it could be used anywhere else, even when
@@ -55,6 +55,13 @@ pinned to a commit. `tools/compass build` checks it out when it's missing.
 To take a new version: commit here, then in Compass
 `git -C third_party/compass_ui pull` and commit the new pointer.
 
+## Emoji
+
+The emoji picker's emoji (`web/emoji_data.ts`, and Android's
+`generated/android/raw/compass_emoji_data.txt`) are generated from
+Unicode's and CLDR's files by `tools/update_emoji_data.py`: `emoji/README.md`.
+
 ## License
 
-BSD-style, as Compass (`LICENSE`).
+BSD-style, as Compass (`LICENSE`); the emoji data is under the Unicode
+License V3 (`emoji/LICENSE`).
