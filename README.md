@@ -11,9 +11,15 @@ component kit per platform built on them.
 | `android/` | Jetpack Compose components | Compass for Android |
 | `ios/` | SwiftUI components | Compass for iOS |
 
-The Android kit has its first components (`SwitchRow`, `PageHeader`, the
-cards), the iOS kit its cards, and the web kit the bubble pages' base and
-pill buttons. Each kit's README lists what moves in next.
+| Kit | Components |
+|---|---|
+| Android | `SwitchRow`, `PageHeader`, `CardGroup`, `CardSection`, `CardRow`, `ListIcon`, `ModalSheet` |
+| iOS | `CardGroup`, `CardSection`, `CardRow`, `RowPressStyle`, `ChangeLine` |
+| Web | `bubble.css`, `pill.css`, `switch.css`, `site.css`, `site_pill.css`, `adopt.ts` |
+
+Each kit's README lists its components, and what stays in Compass and why.
+A component moves here once two places in Compass use it, or once it's the
+same on two platforms.
 
 ## Tokens
 
