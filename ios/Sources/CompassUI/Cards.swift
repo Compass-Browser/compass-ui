@@ -6,7 +6,7 @@
 #if canImport(SwiftUI) && canImport(UIKit)
 import SwiftUI
 
-/// A light rounded card, its rows split by hairlines. Each `CardRow` draws
+/// A rounded card (`cardGlass`, frosted), its rows split by hairlines. Each `CardRow` draws
 /// a hairline on its top edge; the card hides the first one.
 public struct CardGroup<Content: View>: View {
   private let content: Content
@@ -18,7 +18,7 @@ public struct CardGroup<Content: View>: View {
   public var body: some View {
     VStack(spacing: 0) { content }
       .padding(.top, -1)
-      .background(CardDefaults.fill, in: CardDefaults.shape)
+      .cardGlass(in: CardDefaults.shape, frosted: true)
       .clipShape(CardDefaults.shape)
   }
 }
@@ -122,5 +122,49 @@ public enum CardDefaults {
   public static let rowHeight: CGFloat = 56
   /// The cards' fill over a tinted backdrop.
   public static let fill = Color(.secondarySystemGroupedBackground).opacity(0.82)
+}
+
+extension View {
+  /// A card or control over a tinted backdrop (a sheet's tiles and
+  /// buttons, a search field, `CardGroup`): Liquid Glass from iOS 26,
+  /// refracting the tint; `CardDefaults.fill` before.
+  /// `interactive`: buttons, the glass reacting under the finger.
+  /// `frosted`: cards of text rows, a little more solid to read on.
+  @ViewBuilder public func cardGlass<S: Shape>(
+    in shape: S, interactive: Bool = false, frosted: Bool = false
+  ) -> some View {
+    if #available(iOS 26.0, *) {
+      let glass: Glass =
+        frosted ? .regular.tint(Color(.systemBackground).opacity(0.35)) : .regular
+      glassEffect(glass.interactive(interactive), in: shape)
+    } else {
+      background(CardDefaults.fill, in: shape)
+    }
+  }
+
+  /// The source of a zoom transition (iOS 18 and later), its corners
+  /// `cornerRadius` round (a capsule: half its height); nothing without a
+  /// namespace or before.
+  @ViewBuilder public func zoomSource(
+    _ id: String, in namespace: Namespace.ID?, cornerRadius: CGFloat
+  ) -> some View {
+    if #available(iOS 18.0, *), let namespace {
+      matchedTransitionSource(id: id, in: namespace) {
+        $0.clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+      }
+    } else {
+      self
+    }
+  }
+
+  /// A sheet that zooms out of `zoomSource(id)` (iOS 18 and later); the
+  /// usual slide up without a namespace or before.
+  @ViewBuilder public func zoomTransition(_ id: String, in namespace: Namespace.ID?) -> some View {
+    if #available(iOS 18.0, *), let namespace {
+      navigationTransition(.zoom(sourceID: id, in: namespace))
+    } else {
+      self
+    }
+  }
 }
 #endif
