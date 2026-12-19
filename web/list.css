@@ -4,11 +4,25 @@
 
 /* Grouped lists, on window.css's colors: groups (.row-group > .group-title,
  * .group, .group-note) of rows (.row: a tile or icon, .row-text with
- * .row-label and .row-detail, then a control or .row-trail), a page's
+ * .row-label and .row-detail, then a control, or a .row-value and
+ * .row-trail), a page's
  * header (.page-header, .page-title, .page-blurb, .subpage-title), the
- * way back (.back), a list of pages (.page-item), and tiles (.tile,
+ * way back (.back), a list of pages (.page-item, captioned by .page-group), and tiles (.tile,
  * data-color). Icons in them are sized by --icon-size and --icon-stroke.
  * layout.ts renders groups of rows from a page's layout. */
+
+/* A caption over some of the list's pages ("Spaces in Work"). */
+.page-group {
+  color: var(--fg-dim);
+  font-size: 11px;
+  font-weight: 600;
+  margin: 10px 0 2px;
+  padding-inline-start: 10px;
+}
+
+.page-group:first-child {
+  margin-top: 0;
+}
 
 .page-item {
   --icon-size: 17px;
@@ -165,6 +179,13 @@
 
 .row-icon {
   color: var(--accent-text);
+}
+
+/* A short status before a row's chevron ("On"). */
+.row-value {
+  color: var(--fg-dim);
+  flex: none;
+  font-size: 13px;
 }
 
 .row-trail {
