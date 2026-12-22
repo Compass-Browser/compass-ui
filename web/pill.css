@@ -22,10 +22,11 @@
   box-shadow: inset 0 0.5px rgba(255, 255, 255, 0.12);
 }
 
-/* The main action, in the accent. */
+/* The main action, in the accent. Its text is black or white, whichever
+ * reads better on it: the accent can be a pale tint (dark mode). */
 .pill.primary {
   background: var(--accent);
-  color: #fff;
+  color: contrast-color(var(--accent));
 }
 
 /* An action that deletes: red text, or (danger-fill) a red button. */
